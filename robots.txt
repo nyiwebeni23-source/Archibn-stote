@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nyiwebeni23-source.github.io/Archibn-stote/sitemap.xml
