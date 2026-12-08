@@ -1,0 +1,2721 @@
+<!DOCTYPE html>
+<html lang="fr" data-lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARCHIBN STORE – Design. Build. Innovate.</title>
+<meta name="description" content="Ressources numériques professionnelles pour l'architecture et la construction : plans, blocs AutoCAD, modèles 3D, guides techniques. Boutique internationale basée à Kinshasa, RDC.">
+<meta name="keywords" content="architecture numérique, plans architecturaux, AutoCAD, blocs DWG, modèles 3D, Kinshasa, RDC, construction, dessin technique">
+<meta property="og:title" content="ARCHIBN STORE – Design. Build. Innovate.">
+<meta property="og:description" content="Ressources numériques pour l'architecture et la construction. Plans, AutoCAD, modèles 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nyiwebeni23-source.github.io/Archibn-stote/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://nyiwebeni23-source.github.io/Archibn-stote/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ══════════════════════════════════════════
+   ARCHIBN STORE — Design System
+   Tokens, Reset, Base
+══════════════════════════════════════════ */
+:root {
+  --ink:    #10100F;
+  --gold:   #D6B56D;
+  --gold-lt:#E8CC96;
+  --cream:  #F7F4ED;
+  --stone:  #6B6B63;
+  --rule:   rgba(214,181,109,.18);
+  --rule-s: rgba(214,181,109,.35);
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+  --ease: cubic-bezier(.4,0,.2,1);
+  --r: 2px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--ff-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; background: none; border: none; }
+button { cursor: pointer; }
+img { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 1.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ══════════════════════════════════════════
+   TYPOGRAPHY SCALE
+══════════════════════════════════════════ */
+.t-display {
+  font-family: var(--ff-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -.01em;
+}
+.t-title {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.15;
+}
+.t-heading {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+  line-height: 1.25;
+}
+.t-label {
+  font-family: var(--ff-body);
+  font-weight: 500;
+  font-size: .75rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.t-body { font-size: .9375rem; line-height: 1.7; }
+.t-small { font-size: .8125rem; color: var(--stone); line-height: 1.6; }
+
+/* ══════════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════════ */
+.w { width: 90%; max-width: 1240px; margin: 0 auto; }
+.w-narrow { width: 90%; max-width: 760px; margin: 0 auto; }
+.section { padding: 80px 0; }
+.section + .section { border-top: 1px solid var(--rule); }
+
+/* ══════════════════════════════════════════
+   HEADER / NAV
+══════════════════════════════════════════ */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(16,16,15,.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 64px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.logo-mark {
+  width: 36px;
+  height: 36px;
+}
+.logo-text {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: .18em;
+  color: var(--gold);
+  line-height: 1;
+}
+.logo-sub {
+  font-size: .625rem;
+  letter-spacing: .2em;
+  color: var(--stone);
+  display: block;
+  margin-top: 2px;
+}
+#main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-link {
+  font-size: .875rem;
+  color: var(--stone);
+  transition: color .2s var(--ease);
+  position: relative;
+  padding: 4px 0;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width .25s var(--ease);
+}
+.nav-link:hover, .nav-link.active { color: var(--cream); }
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn-lang {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--stone);
+  border: 1px solid var(--rule-s);
+  border-radius: var(--r);
+  padding: 5px 11px;
+  transition: all .2s var(--ease);
+}
+.btn-lang:hover { color: var(--gold); border-color: var(--gold); }
+
+.btn-cart {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(214,181,109,.1);
+  border: 1px solid var(--rule-s);
+  border-radius: var(--r);
+  padding: 7px 14px;
+  font-size: .875rem;
+  color: var(--cream);
+  transition: all .2s var(--ease);
+}
+.btn-cart:hover { background: rgba(214,181,109,.18); border-color: var(--gold); }
+.cart-count {
+  background: var(--gold);
+  color: var(--ink);
+  font-size: .6875rem;
+  font-weight: 600;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+
+#hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+#hamburger span {
+  width: 22px;
+  height: 1.5px;
+  background: var(--cream);
+  display: block;
+  transition: all .25s var(--ease);
+  transform-origin: center;
+}
+#hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+#hamburger.open span:nth-child(2) { opacity: 0; }
+#hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ══════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .875rem;
+  font-weight: 500;
+  padding: 12px 24px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .2s var(--ease);
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+}
+.btn-primary:hover { background: var(--gold-lt); border-color: var(--gold-lt); }
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+}
+.btn-outline:hover { background: rgba(214,181,109,.1); }
+.btn-ghost {
+  background: transparent;
+  color: var(--stone);
+  border: 1px solid var(--rule-s);
+}
+.btn-ghost:hover { color: var(--cream); border-color: rgba(214,181,109,.4); }
+.btn-sm { padding: 8px 16px; font-size: .8125rem; }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#page-home .hero {
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(214,181,109,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214,181,109,.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-content { position: relative; max-width: 820px; }
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.hero-line {
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+.hero-title { margin-bottom: 24px; }
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-desc {
+  font-size: 1.0625rem;
+  color: var(--stone);
+  max-width: 56ch;
+  margin-bottom: 36px;
+  line-height: 1.75;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.hero-stat-num {
+  font-family: var(--ff-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: .75rem;
+  color: var(--stone);
+  margin-top: 4px;
+  letter-spacing: .05em;
+}
+
+/* ══════════════════════════════════════════
+   COMING SOON BANNER
+══════════════════════════════════════════ */
+.banner-coming {
+  background: rgba(214,181,109,.07);
+  border: 1px solid var(--rule-s);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 640px;
+}
+.banner-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.banner-text { font-size: .875rem; color: var(--stone); line-height: 1.6; }
+.banner-text strong { color: var(--gold); font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   CATEGORIES STRIP
+══════════════════════════════════════════ */
+.categories-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cat-pill {
+  background: transparent;
+  border: 1px solid var(--rule-s);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: .8125rem;
+  color: var(--stone);
+  cursor: pointer;
+  transition: all .2s var(--ease);
+  white-space: nowrap;
+}
+.cat-pill:hover, .cat-pill.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(214,181,109,.06);
+}
+
+/* ══════════════════════════════════════════
+   PRODUCT GRID
+══════════════════════════════════════════ */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.product-card {
+  background: var(--ink);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  transition: background .2s var(--ease);
+  cursor: pointer;
+  position: relative;
+}
+.product-card:hover { background: rgba(214,181,109,.04); }
+.product-thumb {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid var(--rule);
+  position: relative;
+  overflow: hidden;
+}
+.product-thumb-icon { font-size: 3.5rem; }
+.product-thumb-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(214,181,109,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214,181,109,.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+.product-cat {
+  font-size: .6875rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.product-name {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  color: var(--cream);
+}
+.product-desc {
+  font-size: .8125rem;
+  color: var(--stone);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.product-price {
+  font-family: var(--ff-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  color: var(--gold);
+}
+.product-status {
+  font-size: .6875rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(214,181,109,.4);
+  color: var(--stone);
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+.product-status.live {
+  border-color: rgba(100,180,100,.4);
+  color: #7ecf7e;
+}
+
+/* ══════════════════════════════════════════
+   FEATURES STRIP
+══════════════════════════════════════════ */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  margin-top: 20px;
+}
+.feature-item {
+  background: var(--ink);
+  padding: 32px 28px;
+}
+.feature-mark {
+  width: 32px;
+  height: 1.5px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+.feature-title {
+  font-family: var(--ff-display);
+  font-size: 1.125rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+.feature-text { font-size: .875rem; color: var(--stone); line-height: 1.65; }
+
+/* ══════════════════════════════════════════
+   ABOUT / BRAND SECTION
+══════════════════════════════════════════ */
+.brand-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.brand-visual {
+  aspect-ratio: 1;
+  max-width: 400px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.brand-visual-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(214,181,109,.03);
+  border: 1px solid var(--rule-s);
+}
+.brand-visual-inner {
+  position: relative;
+  text-align: center;
+  padding: 40px;
+}
+.brand-logo-large {
+  font-family: var(--ff-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  letter-spacing: .3em;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.brand-logo-sub {
+  font-size: .75rem;
+  letter-spacing: .25em;
+  color: var(--stone);
+}
+.brand-divisions {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-division {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.brand-division-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+.brand-division-name {
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--cream);
+}
+.brand-division-desc { font-size: .8125rem; color: var(--stone); }
+.brand-division-current .brand-division-name { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   CATEGORIES PAGE
+══════════════════════════════════════════ */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+}
+.category-card {
+  background: var(--ink);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: background .2s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.category-card:hover { background: rgba(214,181,109,.04); }
+.category-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform .3s var(--ease);
+  transform-origin: bottom;
+}
+.category-card:hover::before { transform: scaleY(1); }
+.category-icon { font-size: 1.75rem; margin-bottom: 4px; }
+.category-name {
+  font-family: var(--ff-display);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  color: var(--cream);
+}
+.category-count { font-size: .8125rem; color: var(--stone); }
+
+/* ══════════════════════════════════════════
+   SHOP PAGE
+══════════════════════════════════════════ */
+.shop-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  max-width: 380px;
+}
+.search-wrap svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: .4;
+}
+.search-input {
+  width: 100%;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--rule-s);
+  border-radius: var(--r);
+  padding: 10px 12px 10px 38px;
+  font-size: .875rem;
+  color: var(--cream);
+  transition: border-color .2s var(--ease);
+}
+.search-input:focus { outline: none; border-color: var(--gold); }
+.search-input::placeholder { color: var(--stone); }
+
+/* ══════════════════════════════════════════
+   PRODUCT DETAIL PAGE
+══════════════════════════════════════════ */
+.product-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.product-detail-visual {
+  height: 420px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule-s);
+  position: relative;
+  overflow: hidden;
+}
+.product-detail-visual-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(214,181,109,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(214,181,109,.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.product-detail-icon { font-size: 5rem; position: relative; }
+.product-meta-table {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0;
+  margin: 24px 0;
+  border: 1px solid var(--rule);
+}
+.meta-row {
+  display: contents;
+}
+.meta-label, .meta-value {
+  padding: 11px 14px;
+  font-size: .875rem;
+  border-bottom: 1px solid var(--rule);
+}
+.meta-label { color: var(--stone); font-weight: 500; white-space: nowrap; }
+.meta-value { color: var(--cream); border-left: 1px solid var(--rule); }
+.meta-row:last-child .meta-label,
+.meta-row:last-child .meta-value { border-bottom: none; }
+
+.product-price-large {
+  font-family: var(--ff-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin: 20px 0 24px;
+}
+.product-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.license-box {
+  background: rgba(214,181,109,.05);
+  border: 1px solid var(--rule-s);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin-top: 20px;
+}
+.license-box-title {
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.license-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.license-box li {
+  font-size: .8125rem;
+  color: var(--stone);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.license-box li::before {
+  content: '—';
+  color: var(--gold);
+  flex-shrink: 0;
+  font-weight: 300;
+}
+
+/* ══════════════════════════════════════════
+   CART PAGE
+══════════════════════════════════════════ */
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  align-items: start;
+}
+.cart-items { display: flex; flex-direction: column; }
+.cart-item {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: center;
+}
+.cart-item-thumb {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule-s);
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+.cart-item-info { flex: 1 }
+.cart-item-name {
+  font-family: var(--ff-display);
+  font-size: 1.0625rem;
+  color: var(--cream);
+  margin-bottom: 4px;
+}
+.cart-item-cat { font-size: .8125rem; color: var(--stone); }
+.cart-item-price {
+  font-family: var(--ff-display);
+  font-size: 1.25rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.cart-remove {
+  font-size: .75rem;
+  color: var(--stone);
+  border: 1px solid var(--rule);
+  padding: 5px 10px;
+  border-radius: var(--r);
+  transition: all .2s var(--ease);
+}
+.cart-remove:hover { color: #d87070; border-color: rgba(216,112,112,.3); }
+
+.order-summary {
+  background: rgba(214,181,109,.04);
+  border: 1px solid var(--rule-s);
+  padding: 28px;
+}
+.order-summary-title {
+  font-family: var(--ff-display);
+  font-size: 1.1875rem;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: .875rem;
+  color: var(--stone);
+  padding: 8px 0;
+}
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--rule-s);
+  margin-top: 8px;
+}
+.summary-total-label { font-size: .9375rem; font-weight: 500; color: var(--cream); }
+.summary-total-price {
+  font-family: var(--ff-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+/* ══════════════════════════════════════════
+   PAYMENT PAGE
+══════════════════════════════════════════ */
+.payment-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 28px 0;
+  border: 1px solid var(--rule);
+}
+.payment-step {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  border-bottom: 1px solid var(--rule);
+  align-items: flex-start;
+}
+.payment-step:last-child { border-bottom: none; }
+.step-num {
+  font-family: var(--ff-display);
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--gold);
+  opacity: .5;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 32px;
+}
+.step-content h4 {
+  font-family: var(--ff-display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+  color: var(--cream);
+}
+.step-content p { font-size: .875rem; color: var(--stone); line-height: 1.65; }
+
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: .8125rem; color: var(--stone); font-weight: 500; letter-spacing: .04em; }
+.form-input {
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--rule-s);
+  border-radius: var(--r);
+  padding: 11px 14px;
+  font-size: .9375rem;
+  color: var(--cream);
+  transition: border-color .2s var(--ease);
+  width: 100%;
+}
+.form-input:focus { outline: none; border-color: var(--gold); }
+.form-input::placeholder { color: var(--stone); }
+.form-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B6B63' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+.form-grid { display: flex; flex-direction: column; gap: 16px; }
+
+/* ══════════════════════════════════════════
+   ABOUT PAGE
+══════════════════════════════════════════ */
+.about-lead {
+  font-family: var(--ff-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--cream);
+  max-width: 60ch;
+  margin-bottom: 40px;
+}
+.about-body { max-width: 65ch; }
+.about-body p { font-size: .9375rem; color: var(--stone); line-height: 1.8; margin-bottom: 1.2em; }
+.about-body p:last-child { margin-bottom: 0; }
+
+.timeline {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-left: 1px solid var(--rule-s);
+  padding-left: 28px;
+}
+.timeline-item {
+  padding-bottom: 32px;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.timeline-item:last-child { padding-bottom: 0; }
+.timeline-label { font-size: .6875rem; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; font-weight: 500; margin-bottom: 6px; }
+.timeline-title { font-family: var(--ff-display); font-size: 1.125rem; color: var(--cream); margin-bottom: 6px; }
+.timeline-desc { font-size: .875rem; color: var(--stone); line-height: 1.65; }
+
+/* ══════════════════════════════════════════
+   CONTACT PAGE
+══════════════════════════════════════════ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.contact-info-item {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 28px;
+  align-items: flex-start;
+}
+.contact-info-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--rule-s);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+.contact-info-label { font-size: .6875rem; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; font-weight: 500; margin-bottom: 4px; }
+.contact-info-value { font-size: .9375rem; color: var(--cream); }
+
+/* ══════════════════════════════════════════
+   FAQ
+══════════════════════════════════════════ */
+.faq-list { max-width: 760px; }
+.faq-item {
+  border-bottom: 1px solid var(--rule);
+}
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  transition: color .2s var(--ease);
+}
+.faq-question:hover { color: var(--gold); }
+.faq-chevron {
+  flex-shrink: 0;
+  transition: transform .25s var(--ease);
+  color: var(--gold);
+}
+.faq-item.open .faq-chevron { transform: rotate(180deg); }
+.faq-answer {
+  font-size: .9375rem;
+  color: var(--stone);
+  line-height: 1.75;
+  padding-bottom: 20px;
+  display: none;
+}
+.faq-item.open .faq-answer { display: block; }
+
+/* ══════════════════════════════════════════
+   TEXT PAGES (CGV, Privacy, License, Refund)
+══════════════════════════════════════════ */
+.text-page h2 {
+  font-family: var(--ff-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--gold);
+  margin: 32px 0 10px;
+}
+.text-page h2:first-child { margin-top: 0; }
+.text-page p, .text-page li {
+  font-size: .9375rem;
+  color: var(--stone);
+  line-height: 1.8;
+  margin-bottom: .9em;
+  max-width: 68ch;
+}
+.text-page ul, .text-page ol {
+  padding-left: 24px;
+  margin-bottom: 1em;
+}
+.text-page li { margin-bottom: .4em; }
+.text-page .draft-notice {
+  background: rgba(214,181,109,.06);
+  border: 1px solid var(--rule-s);
+  border-left: 3px solid var(--gold);
+  padding: 14px 18px;
+  font-size: .8125rem;
+  color: var(--stone);
+  margin-bottom: 28px;
+  border-radius: var(--r);
+}
+.text-page .draft-notice strong { color: var(--gold); font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+#footer {
+  border-top: 1px solid var(--rule);
+  padding: 56px 0 36px;
+  margin-top: auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+.footer-brand .logo { margin-bottom: 14px; }
+.footer-tagline { font-size: .8125rem; color: var(--stone); line-height: 1.65; max-width: 28ch; }
+.footer-col-title {
+  font-family: var(--ff-display);
+  font-size: .9375rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 14px;
+}
+.footer-links { display: flex; flex-direction: column; gap: 8px; }
+.footer-link {
+  font-size: .8125rem;
+  color: var(--stone);
+  transition: color .2s var(--ease);
+}
+.footer-link:hover { color: var(--gold); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.footer-copy { font-size: .75rem; color: var(--stone); }
+.footer-copy a { color: var(--gold); }
+.footer-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8125rem;
+  color: var(--gold);
+  border: 1px solid rgba(214,181,109,.3);
+  padding: 7px 16px;
+  border-radius: 20px;
+  transition: all .2s var(--ease);
+}
+.footer-wa:hover { background: rgba(214,181,109,.1); }
+
+/* ══════════════════════════════════════════
+   WHATSAPP FLOAT
+══════════════════════════════════════════ */
+#wa-float {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 28px;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: .875rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.5);
+  transition: all .2s var(--ease);
+}
+#wa-float:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+/* ══════════════════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════════════════ */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-size: .875rem;
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .2s var(--ease), transform .2s var(--ease);
+  z-index: 200;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══════════════════════════════════════════
+   PAGE TRANSITIONS
+══════════════════════════════════════════ */
+#app > * {
+  animation: fadeUp .3s var(--ease) both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════════
+   BREADCRUMB
+══════════════════════════════════════════ */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8125rem;
+  color: var(--stone);
+  margin-bottom: 36px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.breadcrumb a { color: var(--stone); transition: color .2s; }
+.breadcrumb a:hover { color: var(--gold); }
+.breadcrumb-sep { opacity: .4; }
+
+/* ══════════════════════════════════════════
+   EMPTY STATES
+══════════════════════════════════════════ */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+}
+.empty-state-icon { font-size: 2.5rem; margin-bottom: 16px; opacity: .4; }
+.empty-state-title {
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.empty-state-text { font-size: .9375rem; color: var(--stone); margin-bottom: 24px; }
+
+/* ══════════════════════════════════════════
+   SECTION HEADERS
+══════════════════════════════════════════ */
+.section-header { margin-bottom: 40px; }
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .brand-split { gap: 48px; }
+}
+@media (max-width: 768px) {
+  #main-nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    background: rgba(16,16,15,.97);
+    border-bottom: 1px solid var(--rule);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+    backdrop-filter: blur(16px);
+  }
+  #main-nav.open { display: flex; }
+  .nav-link {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--rule);
+    font-size: .9375rem;
+  }
+  .nav-link::after { display: none; }
+  .nav-actions { gap: 8px; }
+  #hamburger { display: flex; }
+
+  .product-detail-layout { grid-template-columns: 1fr; gap: 32px; }
+  .product-detail-visual { height: 260px; }
+  .cart-layout { grid-template-columns: 1fr; }
+  .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+  .brand-split { grid-template-columns: 1fr; gap: 40px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .section { padding: 56px 0; }
+  .products-grid { grid-template-columns: 1fr; }
+
+  .hero { padding: 64px 0 56px !important; }
+  .hero-stats { margin-top: 40px; padding-top: 28px; }
+
+  .payment-step { flex-direction: column; gap: 8px; }
+  .product-meta-table { font-size: .8125rem; }
+}
+@media (max-width: 480px) {
+  .btn { padding: 11px 18px; font-size: .8125rem; }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+  #wa-float span.wa-text { display: none; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="w header-inner">
+    <a class="logo" href="#accueil" aria-label="ARCHIBN STORE">
+      <svg class="logo-mark" viewBox="0 0 36 36" fill="none" stroke="#D6B56D" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M4 32V14L18 4l14 10v18z"/>
+        <path d="M4 14l14 9 14-9"/>
+        <path d="M18 23v9"/>
+        <path d="M12 32v-8h12v8"/>
+      </svg>
+      <div>
+        <span class="logo-text">ARCHIBN STORE</span>
+        <span class="logo-sub">DESIGN · BUILD · INNOVATE</span>
+      </div>
+    </a>
+
+    <nav id="main-nav" aria-label="Navigation principale"></nav>
+
+    <div class="nav-actions">
+      <button class="btn-lang" id="btn-lang" aria-label="Changer de langue">EN</button>
+      <button class="btn-cart" id="btn-cart" onclick="navigate('panier')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span data-t="cart"></span>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+      <button id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN APP -->
+<main id="app"></main>
+
+<!-- FOOTER -->
+<footer id="footer"></footer>
+
+<!-- WHATSAPP FLOAT -->
+<a id="wa-float" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ARCHIBN STORE">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/>
+  </svg>
+  <span class="wa-text" data-t="contact_wa"></span>
+</a>
+
+<!-- TOAST -->
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   ARCHIBN STORE — Application
+   Architecture SPA — GitHub Pages compatible
+═══════════════════════════════════════════════════════ */
+
+/* ── CONFIG ── */
+const CFG = {
+  wa: "243965381914",
+  waDisplay: "+243 965 381 914",
+  /* Numéros Mobile Money : laisser vide jusqu'à confirmation officielle */
+  momo: {
+    "Orange Money": "",
+    "Airtel Money": "",
+    "M-Pesa": ""
+  }
+};
+
+/* ── TRADUCTIONS ── */
+const T = {
+  fr: {
+    /* Nav */
+    nav_home: "Accueil",
+    nav_shop: "Boutique",
+    nav_categories: "Catégories",
+    nav_about: "À propos",
+    nav_contact: "Contact",
+    nav_faq: "FAQ",
+    cart: "Panier",
+    contact_wa: "WhatsApp",
+
+    /* Hero */
+    hero_label: "Kinshasa, RDC — International",
+    hero_title_1: "Design.",
+    hero_title_2: "Build.",
+    hero_title_3: "Innovate.",
+    hero_desc: "Ressources numériques professionnelles pour l'architecture et la construction. Plans, blocs AutoCAD, modèles 3D et guides techniques, livrés depuis Kinshasa.",
+    hero_cta_shop: "Explorer la boutique",
+    hero_cta_wa: "Nous contacter",
+    hero_stat_products: "Produits en préparation",
+    hero_stat_formats: "Formats disponibles",
+    hero_stat_delivery: "Livraison numérique",
+
+    /* Sections */
+    featured_products: "Produits vedettes",
+    all_categories: "Toutes les catégories",
+    why_archibn: "Pourquoi ARCHIBN STORE ?",
+    discover_brand: "La marque ARCHIBN",
+
+    /* Coming soon */
+    coming_soon_title: "Boutique en cours d'ouverture",
+    coming_soon_text: "Nos fichiers sont en cours de validation finale. Contactez-nous sur WhatsApp pour être prévenu dès leur mise en ligne.",
+
+    /* Features */
+    feat1_title: "Fichiers professionnels",
+    feat1_text: "Standards de l'industrie : DWG, DXF et PDF produits avec des logiciels professionnels (AutoCAD, ArchiCAD, Revit).",
+    feat2_title: "Paiement mobile money",
+    feat2_text: "Orange Money, Airtel Money, M-Pesa et cartes bancaires pour les clients internationaux.",
+    feat3_title: "Livraison numérique",
+    feat3_text: "Vos fichiers vous sont transmis directement sur WhatsApp après vérification du paiement.",
+    feat4_title: "Support WhatsApp",
+    feat4_text: "Une équipe disponible sur WhatsApp pour répondre à vos questions techniques et de commande.",
+
+    /* Shop */
+    shop_title: "Boutique",
+    search_placeholder: "Rechercher un produit…",
+    filter_all: "Tous les produits",
+    no_results: "Aucun produit trouvé pour cette recherche.",
+    sort_label: "Trier",
+    sort_name: "Par nom",
+    sort_price_asc: "Prix croissant",
+    sort_price_desc: "Prix décroissant",
+
+    /* Products */
+    in_preparation: "En préparation",
+    available: "Disponible",
+    formats_label: "Formats",
+    contents_label: "Contenu",
+    license_label: "Licence",
+    delivery_label: "Livraison",
+    add_to_cart: "Ajouter au panier",
+    notify_wa: "Être prévenu sur WhatsApp",
+    ask_question: "Poser une question",
+    already_in_cart: "Déjà dans le panier",
+    added_to_cart: "Ajouté au panier",
+    product_unavailable: "Ce produit est en cours de préparation. Le fichier n'est pas encore disponible à l'achat.",
+    back_shop: "← Boutique",
+
+    /* License */
+    license_title: "Conditions de licence",
+    license_personal: "Usage personnel et professionnel autorisé",
+    license_no_resell: "Revente ou redistribution des fichiers interdite",
+    license_no_share: "Partage de compte ou de fichiers interdit",
+    license_support: "Support technique inclus via WhatsApp",
+
+    /* Cart */
+    cart_title: "Panier",
+    cart_empty: "Votre panier est vide.",
+    cart_empty_sub: "Explorez notre boutique pour découvrir nos ressources numériques.",
+    cart_browse: "Voir la boutique",
+    order_summary: "Récapitulatif",
+    subtotal: "Sous-total",
+    delivery: "Livraison",
+    digital_free: "Numérique — gratuit",
+    total: "Total",
+    proceed_payment: "Passer au paiement",
+    remove: "Retirer",
+
+    /* Payment */
+    payment_title: "Paiement",
+    payment_intro: "Total à régler",
+    payment_note: "Le paiement et la livraison sont traités manuellement par notre équipe. Aucun paiement n'est débité automatiquement sur ce site.",
+    step1_title: "Choisissez votre opérateur",
+    step1_text: "Sélectionnez Orange Money, Airtel Money ou M-Pesa.",
+    step2_title: "Envoyez le montant",
+    step2_text: "Envoyez le montant exact au numéro communiqué par WhatsApp. Conservez la référence de transaction.",
+    step3_title: "Confirmez sur WhatsApp",
+    step3_text: "Envoyez votre commande et la référence de transaction sur WhatsApp pour validation.",
+    step4_title: "Recevez vos fichiers",
+    step4_text: "Après vérification du paiement, vous recevez vos fichiers numériques sur WhatsApp.",
+    your_name: "Votre nom",
+    operator: "Opérateur de paiement",
+    transaction_ref: "Référence de transaction (après paiement)",
+    send_order_wa: "Envoyer ma commande sur WhatsApp",
+    name_required: "Veuillez entrer votre nom.",
+
+    /* About */
+    about_title: "À propos",
+    about_lead: "Une boutique numérique conçue pour les architectes, ingénieurs et étudiants du monde entier.",
+    about_p1: "ARCHIBN STORE est la branche numérique d'ArchiBN Group, basée à Kinshasa, en République démocratique du Congo. Nous créons et commercialisons des ressources numériques de qualité professionnelle destinées à l'architecture, à la construction et à la décoration intérieure.",
+    about_p2: "Notre mission est de rendre accessibles les outils et ressources dont les professionnels et étudiants africains ont besoin pour travailler selon les meilleures pratiques internationales. Chaque fichier que nous publions est vérifié et testé avant mise en vente.",
+    about_p3: "La boutique est en cours d'ouverture. Contactez-nous sur WhatsApp pour être informé de nos dernières publications.",
+    vision_title: "Vision à long terme",
+    tl_store_label: "En cours",
+    tl_store_title: "ARCHIBN STORE",
+    tl_store_desc: "Boutique de ressources numériques : plans, AutoCAD, 3D, guides techniques.",
+    tl_studio_label: "Prochainement",
+    tl_studio_title: "ARCHIBN STUDIO",
+    tl_studio_desc: "Architecture, conception architecturale et visualisation 3D.",
+    tl_academy_label: "À venir",
+    tl_academy_title: "ARCHIBN ACADEMY",
+    tl_academy_desc: "Formation et apprentissage pour les professionnels de la construction.",
+    tl_build_label: "À venir",
+    tl_build_title: "ARCHIBN BUILD",
+    tl_build_desc: "Construction, ingénierie et solutions techniques sur chantier.",
+
+    /* Contact */
+    contact_title: "Contact",
+    contact_intro: "Pour toute question sur un produit, une commande ou un projet, nous sommes disponibles sur WhatsApp.",
+    contact_wa_label: "WhatsApp",
+    contact_location_label: "Localisation",
+    contact_location_value: "Kinshasa, République démocratique du Congo",
+    contact_hours_label: "Disponibilité",
+    contact_hours_value: "Lundi – Samedi, 8h – 20h (UTC+1)",
+    contact_form_title: "Envoyer un message",
+    your_message: "Votre message",
+    send_whatsapp: "Envoyer sur WhatsApp",
+    write_message: "Veuillez écrire un message.",
+
+    /* FAQ */
+    faq_title: "FAQ",
+    faq_q1: "Comment acheter un produit ?",
+    faq_a1: "Ajoutez le produit à votre panier, puis passez au paiement. Suivez les étapes : choisissez votre opérateur mobile money, envoyez le montant, puis confirmez sur WhatsApp avec la référence de transaction. Vous recevrez vos fichiers après vérification.",
+    faq_q2: "Comment recevoir mes fichiers ?",
+    faq_a2: "Après vérification de votre paiement, nous vous envoyons les fichiers directement sur WhatsApp. La livraison se fait généralement sous quelques heures après confirmation.",
+    faq_q3: "Quels moyens de paiement acceptez-vous ?",
+    faq_a3: "Nous acceptons Orange Money, Airtel Money et M-Pesa (Kinshasa, RDC). Des méthodes internationales seront ajoutées prochainement.",
+    faq_q4: "Quels formats de fichiers sont inclus ?",
+    faq_a4: "Selon le produit : DWG (AutoCAD), DXF, PDF haute résolution. Le format est précisé sur chaque fiche produit.",
+    faq_q5: "Puis-je utiliser les fichiers pour des projets commerciaux ?",
+    faq_a5: "Oui, les fichiers sont utilisables pour des projets personnels et professionnels. La revente ou la redistribution des fichiers est interdite. Consultez nos conditions de licence pour plus de détails.",
+    faq_q6: "Un fichier ne s'ouvre pas ou est défectueux ?",
+    faq_a6: "Contactez-nous sur WhatsApp avec une capture d'écran du problème. Nous vous envoyons une correction ou un remplacement dans les meilleurs délais, sans frais supplémentaires.",
+    faq_q7: "Les produits en préparation sont-ils disponibles bientôt ?",
+    faq_a7: "Nous finalisons la validation de nos fichiers. Contactez-nous sur WhatsApp pour être prévenu dès la mise en ligne d'un produit qui vous intéresse.",
+
+    /* Legal */
+    cgv_title: "Conditions générales de vente",
+    privacy_title: "Politique de confidentialité",
+    refund_title: "Politique de remboursement",
+    license_page_title: "Licences produits",
+    draft_notice: "Document préliminaire — À faire relire par un juriste avant les premières ventes officielles.",
+
+    /* Footer */
+    footer_desc: "Ressources numériques pour l'architecture et la construction.",
+    footer_shop_col: "Boutique",
+    footer_info_col: "Informations",
+    footer_legal_col: "Légal",
+    footer_copy: "© 2024 ARCHIBN GROUP. Tous droits réservés.",
+
+    /* 404 */
+    not_found_title: "Page introuvable",
+    not_found_text: "La page que vous cherchez n'existe pas.",
+    back_home: "Retour à l'accueil",
+  },
+  en: {
+    /* Nav */
+    nav_home: "Home",
+    nav_shop: "Shop",
+    nav_categories: "Categories",
+    nav_about: "About",
+    nav_contact: "Contact",
+    nav_faq: "FAQ",
+    cart: "Cart",
+    contact_wa: "WhatsApp",
+
+    /* Hero */
+    hero_label: "Kinshasa, DRC — Worldwide",
+    hero_title_1: "Design.",
+    hero_title_2: "Build.",
+    hero_title_3: "Innovate.",
+    hero_desc: "Professional digital resources for architecture and construction. Plans, AutoCAD blocks, 3D models and technical guides, delivered from Kinshasa.",
+    hero_cta_shop: "Browse the store",
+    hero_cta_wa: "Get in touch",
+    hero_stat_products: "Products in preparation",
+    hero_stat_formats: "Available formats",
+    hero_stat_delivery: "Digital delivery",
+
+    /* Sections */
+    featured_products: "Featured products",
+    all_categories: "All categories",
+    why_archibn: "Why ARCHIBN STORE?",
+    discover_brand: "The ARCHIBN brand",
+
+    /* Coming soon */
+    coming_soon_title: "Store opening soon",
+    coming_soon_text: "Our files are going through final validation. Message us on WhatsApp to be notified when they go live.",
+
+    /* Features */
+    feat1_title: "Professional files",
+    feat1_text: "Industry standards: DWG, DXF and PDF produced with professional software (AutoCAD, ArchiCAD, Revit).",
+    feat2_title: "Mobile money payment",
+    feat2_text: "Orange Money, Airtel Money, M-Pesa and bank cards for international clients.",
+    feat3_title: "Digital delivery",
+    feat3_text: "Your files are sent directly to your WhatsApp after payment is verified.",
+    feat4_title: "WhatsApp support",
+    feat4_text: "A team available on WhatsApp to answer your technical and order questions.",
+
+    /* Shop */
+    shop_title: "Shop",
+    search_placeholder: "Search products…",
+    filter_all: "All products",
+    no_results: "No products found for this search.",
+    sort_label: "Sort",
+    sort_name: "By name",
+    sort_price_asc: "Price: low to high",
+    sort_price_desc: "Price: high to low",
+
+    /* Products */
+    in_preparation: "In preparation",
+    available: "Available",
+    formats_label: "Formats",
+    contents_label: "Contents",
+    license_label: "Licence",
+    delivery_label: "Delivery",
+    add_to_cart: "Add to cart",
+    notify_wa: "Get notified on WhatsApp",
+    ask_question: "Ask a question",
+    already_in_cart: "Already in cart",
+    added_to_cart: "Added to cart",
+    product_unavailable: "This product is being prepared. The file is not yet available to buy.",
+    back_shop: "← Shop",
+
+    /* License */
+    license_title: "Licence terms",
+    license_personal: "Personal and commercial use permitted",
+    license_no_resell: "Reselling or redistributing files is prohibited",
+    license_no_share: "Account or file sharing is prohibited",
+    license_support: "Technical support included via WhatsApp",
+
+    /* Cart */
+    cart_title: "Cart",
+    cart_empty: "Your cart is empty.",
+    cart_empty_sub: "Explore our shop to discover our digital resources.",
+    cart_browse: "Browse the store",
+    order_summary: "Order summary",
+    subtotal: "Subtotal",
+    delivery: "Delivery",
+    digital_free: "Digital — free",
+    total: "Total",
+    proceed_payment: "Proceed to payment",
+    remove: "Remove",
+
+    /* Payment */
+    payment_title: "Payment",
+    payment_intro: "Amount due",
+    payment_note: "Payment and delivery are processed manually by our team. No payment is charged automatically on this site.",
+    step1_title: "Choose your operator",
+    step1_text: "Select Orange Money, Airtel Money or M-Pesa.",
+    step2_title: "Send the amount",
+    step2_text: "Send the exact amount to the number given on WhatsApp. Keep the transaction reference.",
+    step3_title: "Confirm on WhatsApp",
+    step3_text: "Send your order and the transaction reference on WhatsApp for validation.",
+    step4_title: "Receive your files",
+    step4_text: "After payment is verified, your digital files are sent to you on WhatsApp.",
+    your_name: "Your name",
+    operator: "Payment operator",
+    transaction_ref: "Transaction reference (after payment)",
+    send_order_wa: "Send my order on WhatsApp",
+    name_required: "Please enter your name.",
+
+    /* About */
+    about_title: "About",
+    about_lead: "A digital store designed for architects, engineers and students worldwide.",
+    about_p1: "ARCHIBN STORE is the digital branch of ArchiBN Group, based in Kinshasa, Democratic Republic of the Congo. We create and sell professional-quality digital resources for architecture, construction and interior design.",
+    about_p2: "Our mission is to make available the tools and resources that African professionals and students need to work to the best international standards. Every file we publish is verified and tested before sale.",
+    about_p3: "The store is currently opening. Contact us on WhatsApp to be informed of our latest releases.",
+    vision_title: "Long-term vision",
+    tl_store_label: "Active",
+    tl_store_title: "ARCHIBN STORE",
+    tl_store_desc: "Digital resources: plans, AutoCAD, 3D models, technical guides.",
+    tl_studio_label: "Coming soon",
+    tl_studio_title: "ARCHIBN STUDIO",
+    tl_studio_desc: "Architecture, design and 3D visualisation.",
+    tl_academy_label: "Future",
+    tl_academy_title: "ARCHIBN ACADEMY",
+    tl_academy_desc: "Training and learning for construction professionals.",
+    tl_build_label: "Future",
+    tl_build_title: "ARCHIBN BUILD",
+    tl_build_desc: "Construction, engineering and on-site technical solutions.",
+
+    /* Contact */
+    contact_title: "Contact",
+    contact_intro: "For any question about a product, an order or a project, we are available on WhatsApp.",
+    contact_wa_label: "WhatsApp",
+    contact_location_label: "Location",
+    contact_location_value: "Kinshasa, Democratic Republic of the Congo",
+    contact_hours_label: "Availability",
+    contact_hours_value: "Monday – Saturday, 8 am – 8 pm (UTC+1)",
+    contact_form_title: "Send a message",
+    your_message: "Your message",
+    send_whatsapp: "Send on WhatsApp",
+    write_message: "Please write a message.",
+
+    /* FAQ */
+    faq_title: "FAQ",
+    faq_q1: "How do I buy a product?",
+    faq_a1: "Add the product to your cart, then proceed to payment. Follow the steps: choose your mobile money operator, send the amount, then confirm on WhatsApp with the transaction reference. You will receive your files after verification.",
+    faq_q2: "How do I receive my files?",
+    faq_a2: "After verifying your payment, we send the files directly to your WhatsApp. Delivery usually happens within a few hours of confirmation.",
+    faq_q3: "Which payment methods do you accept?",
+    faq_a3: "We accept Orange Money, Airtel Money and M-Pesa (Kinshasa, DRC). International methods will be added soon.",
+    faq_q4: "Which file formats are included?",
+    faq_a4: "Depending on the product: DWG (AutoCAD), DXF, high-resolution PDF. The format is listed on each product page.",
+    faq_q5: "Can I use files for commercial projects?",
+    faq_a5: "Yes, files may be used for personal and professional projects. Reselling or redistributing files is prohibited. See our licence terms for details.",
+    faq_q6: "A file won't open or is defective?",
+    faq_a6: "Contact us on WhatsApp with a screenshot of the issue. We will send a fix or replacement as soon as possible, at no extra charge.",
+    faq_q7: "Will products in preparation be available soon?",
+    faq_a7: "We are finalising file validation. Contact us on WhatsApp to be notified as soon as a product you are interested in goes live.",
+
+    /* Legal */
+    cgv_title: "Terms of sale",
+    privacy_title: "Privacy policy",
+    refund_title: "Refund policy",
+    license_page_title: "Product licences",
+    draft_notice: "Preliminary document — to be reviewed by a legal adviser before the first official sales.",
+
+    /* Footer */
+    footer_desc: "Digital resources for architecture and construction.",
+    footer_shop_col: "Shop",
+    footer_info_col: "Information",
+    footer_legal_col: "Legal",
+    footer_copy: "© 2024 ARCHIBN GROUP. All rights reserved.",
+
+    /* 404 */
+    not_found_title: "Page not found",
+    not_found_text: "The page you are looking for does not exist.",
+    back_home: "Back to home",
+  }
+};
+
+/* ── CATEGORIES ── */
+const CATS = [
+  { id:"autocad",    icon:"📐", fr:"AutoCAD",                  en:"AutoCAD" },
+  { id:"plans",      icon:"🏠", fr:"Plans architecturaux",      en:"Architectural plans" },
+  { id:"3d",         icon:"🗂", fr:"Modèles 3D",                en:"3D models" },
+  { id:"dessins",    icon:"📏", fr:"Dessins techniques",        en:"Technical drawings" },
+  { id:"fondations", icon:"🏗", fr:"Fondations",                en:"Foundations" },
+  { id:"ferraillage",icon:"⚙️", fr:"Ferraillage",               en:"Reinforcement" },
+  { id:"deco",       icon:"🛋", fr:"Design intérieur",          en:"Interior design" },
+  { id:"guides",     icon:"📘", fr:"Guides techniques",         en:"Technical guides" },
+  { id:"templates",  icon:"📄", fr:"Templates",                 en:"Templates" },
+  { id:"etudiants",  icon:"🎓", fr:"Ressources étudiants",      en:"Student resources" },
+];
+
+/* ── PRODUCTS ──
+   st:"draft" = en préparation, non achetable.
+   Changer st en "live" et vérifier que les fichiers sont réels avant publication.
+*/
+const PRODUCTS = [
+  {
+    id: 1, cat: "autocad", price: 5, st: "draft",
+    icon: "📐", formats: "DWG, DXF, PDF",
+    contents: { fr: "50+ blocs architecturaux 2D", en: "50+ 2D architectural blocks" },
+    name: { fr: "Pack de blocs AutoCAD 2D", en: "2D AutoCAD Block Pack" },
+    desc: { fr: "Collection de blocs architecturaux pour faciliter la réalisation des dessins techniques en AutoCAD. Compatibles AutoCAD 2016 et versions ultérieures.", en: "A collection of architectural blocks that makes technical drawing in AutoCAD faster. Compatible with AutoCAD 2016 and later." },
+  },
+  {
+    id: 2, cat: "plans", price: 10, st: "draft",
+    icon: "🏠", formats: "PDF, DWG",
+    contents: { fr: "Plans, façades, coupes — format A1", en: "Floor plans, elevations, sections — A1 format" },
+    name: { fr: "Plan de maison moderne 3 chambres", en: "Modern 3-Bedroom House Plan" },
+    desc: { fr: "Projet architectural complet comprenant les plans de masse, les façades et les coupes d'une maison moderne de trois chambres. Idéal comme base pour vos projets.", en: "Complete architectural project including site plan, elevations and sections of a modern three-bedroom house. A solid starting point for your own projects." },
+  },
+  {
+    id: 3, cat: "guides", price: 7, st: "draft",
+    icon: "📘", formats: "PDF",
+    contents: { fr: "72 pages illustrées", en: "72 illustrated pages" },
+    name: { fr: "Guide pratique du dessin technique", en: "Practical Guide to Technical Drawing" },
+    desc: { fr: "Guide pédagogique destiné aux étudiants et débutants en architecture et construction. Couvre les normes, les conventions de représentation et les outils essentiels.", en: "Educational guide for architecture and construction students and beginners. Covers standards, drawing conventions and essential tools." },
+  },
+];
+
+/* ── STATE ── */
+let lang = "fr";
+let cart = [];
+
+try {
+  const stored = localStorage.getItem("ab_lang");
+  if (stored === "en" || stored === "fr") lang = stored;
+  else if (/^en/i.test(navigator.language)) lang = "en";
+  cart = JSON.parse(localStorage.getItem("ab_cart") || "[]");
+} catch(e) {}
+
+/* ── UTILS ── */
+const t = key => (T[lang] && T[lang][key]) ? T[lang][key] : (T.fr[key] || key);
+const money = n => "$" + Number(n).toFixed(2);
+const catName = id => { const c = CATS.find(x => x.id === id); return c ? c[lang === "fr" ? "fr" : "en"] : id; };
+const getProduct = id => PRODUCTS.find(p => p.id == id);
+const waLink = (msg = "") => "https://wa.me/" + CFG.wa + (msg ? "?text=" + encodeURIComponent(msg) : "");
+const cartTotal = () => cart.reduce((s, id) => { const p = getProduct(id); return s + (p ? p.price : 0); }, 0);
+
+function saveCart() {
+  try { localStorage.setItem("ab_cart", JSON.stringify(cart)); } catch(e) {}
+  renderCartCount();
+}
+function renderCartCount() {
+  const el = document.getElementById("cart-count");
+  if (el) el.textContent = cart.length;
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2000);
+}
+function addToCart(id) {
+  const p = getProduct(id);
+  if (!p || p.st !== "live") return;
+  if (cart.includes(id)) { showToast(t("already_in_cart")); return; }
+  cart.push(id);
+  saveCart();
+  showToast(t("added_to_cart"));
+}
+function removeFromCart(id) {
+  cart = cart.filter(x => x != id);
+  saveCart();
+  navigate("panier");
+}
+function navigate(page, arg) {
+  const hash = arg ? `#${page}/${arg}` : `#${page}`;
+  location.hash = hash;
+}
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("ab_lang", l); } catch(e) {}
+  renderAll();
+}
+
+/* ── RENDER HEADER CONTENT ── */
+function renderNav(active) {
+  const links = [
+    ["accueil",    t("nav_home")],
+    ["boutique",   t("nav_shop")],
+    ["categories", t("nav_categories")],
+    ["apropos",    t("nav_about")],
+    ["contact",    t("contact_title")],
+    ["faq",        t("faq_title")],
+  ];
+  const nav = document.getElementById("main-nav");
+  if (!nav) return;
+  nav.innerHTML = links.map(([pg, label]) =>
+    `<a class="nav-link${pg === active ? " active" : ""}" href="#${pg}">${label}</a>`
+  ).join("") +
+  `<a class="nav-link${active === "panier" ? " active" : ""}" href="#panier">${t("cart")} <span style="color:var(--gold);font-size:.75rem">(${cart.length})</span></a>`;
+  document.getElementById("btn-lang").textContent = lang === "fr" ? "EN" : "FR";
+  document.getElementById("btn-cart").querySelector("[data-t='cart']").textContent = t("cart");
+  renderCartCount();
+
+  /* WhatsApp float */
+  const waf = document.getElementById("wa-float");
+  if (waf) {
+    waf.href = waLink(lang === "fr" ? "Bonjour ARCHIBN STORE, j'ai besoin d'aide." : "Hello ARCHIBN STORE, I need help.");
+    waf.querySelector("[data-t='contact_wa']").textContent = t("contact_wa");
+  }
+  document.documentElement.lang = lang;
+}
+
+/* ── RENDER FOOTER ── */
+function renderFooter() {
+  const footer = document.getElementById("footer");
+  if (!footer) return;
+  footer.innerHTML = `
+<div class="w">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="#accueil">
+        <svg class="logo-mark" viewBox="0 0 36 36" fill="none" stroke="#D6B56D" stroke-width="1.5" stroke-linejoin="round">
+          <path d="M4 32V14L18 4l14 10v18z"/><path d="M4 14l14 9 14-9"/><path d="M18 23v9"/><path d="M12 32v-8h12v8"/>
+        </svg>
+        <div>
+          <span class="logo-text">ARCHIBN STORE</span>
+          <span class="logo-sub">DESIGN · BUILD · INNOVATE</span>
+        </div>
+      </a>
+      <p class="footer-tagline">${t("footer_desc")} Kinshasa, RDC.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">${t("footer_shop_col")}</div>
+      <div class="footer-links">
+        ${CATS.slice(0,5).map(c => `<a class="footer-link" href="#boutique/${c.id}">${c[lang === "fr" ? "fr" : "en"]}</a>`).join("")}
+        <a class="footer-link" href="#categories">${t("all_categories")}</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">${t("footer_info_col")}</div>
+      <div class="footer-links">
+        <a class="footer-link" href="#apropos">${t("nav_about")}</a>
+        <a class="footer-link" href="#contact">${t("contact_title")}</a>
+        <a class="footer-link" href="#faq">${t("faq_title")}</a>
+        <a class="footer-link" href="#licences">${t("license_page_title")}</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">${t("footer_legal_col")}</div>
+      <div class="footer-links">
+        <a class="footer-link" href="#cgv">${t("cgv_title")}</a>
+        <a class="footer-link" href="#confidentialite">${t("privacy_title")}</a>
+        <a class="footer-link" href="#remboursement">${t("refund_title")}</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">${t("footer_copy")} · WhatsApp ${CFG.waDisplay}</span>
+    <a class="footer-wa" href="${waLink()}" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</div>`;
+}
+
+/* ══════════════════════════════════════════
+   PAGE RENDERERS
+══════════════════════════════════════════ */
+
+function pageHome() {
+  return `
+<div id="page-home">
+  <div class="hero">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="w">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="hero-line" aria-hidden="true"></div>
+          <span class="t-label">${t("hero_label")}</span>
+        </div>
+        <h1 class="t-display hero-title">
+          ${t("hero_title_1")}<br>
+          ${t("hero_title_2")}<br>
+          <em>${t("hero_title_3")}</em>
+        </h1>
+        <p class="hero-desc">${t("hero_desc")}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#boutique">${t("hero_cta_shop")}</a>
+          <a class="btn btn-outline" href="${waLink(lang === "fr" ? "Bonjour ARCHIBN STORE, j'ai besoin d'aide." : "Hello ARCHIBN STORE, I need help.")}" target="_blank" rel="noopener">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/></svg>
+            ${t("hero_cta_wa")}
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">${PRODUCTS.length}</div>
+            <div class="hero-stat-label">${t("hero_stat_products")}</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">DWG · PDF</div>
+            <div class="hero-stat-label">${t("hero_stat_formats")}</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">WhatsApp</div>
+            <div class="hero-stat-label">${t("hero_stat_delivery")}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="w">
+      <div class="section-header">
+        <div class="banner-coming">
+          <div class="banner-icon">🔧</div>
+          <div class="banner-text">
+            <strong>${t("coming_soon_title")}</strong><br>
+            ${t("coming_soon_text")}
+          </div>
+        </div>
+      </div>
+      <div class="section-header-row">
+        <h2 class="t-title">${t("featured_products")}</h2>
+        <a class="btn btn-ghost btn-sm" href="#boutique">${t("nav_shop")} →</a>
+      </div>
+      <div class="products-grid">
+        ${PRODUCTS.map(productCard).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="w">
+      <div class="section-header-row" style="margin-bottom:32px">
+        <h2 class="t-title">${t("all_categories")}</h2>
+        <a class="btn btn-ghost btn-sm" href="#categories">${t("nav_categories")} →</a>
+      </div>
+      <div class="categories-strip">
+        ${CATS.map(c => `<a class="cat-pill" href="#boutique/${c.id}">${c.icon} ${c[lang === "fr" ? "fr" : "en"]}</a>`).join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="w">
+      <h2 class="t-title" style="margin-bottom:8px">${t("why_archibn")}</h2>
+      <p class="t-small" style="margin-bottom:0">&nbsp;</p>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-mark"></div>
+          <div class="feature-title">${t("feat1_title")}</div>
+          <p class="feature-text">${t("feat1_text")}</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-mark"></div>
+          <div class="feature-title">${t("feat2_title")}</div>
+          <p class="feature-text">${t("feat2_text")}</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-mark"></div>
+          <div class="feature-title">${t("feat3_title")}</div>
+          <p class="feature-text">${t("feat3_text")}</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-mark"></div>
+          <div class="feature-title">${t("feat4_title")}</div>
+          <p class="feature-text">${t("feat4_text")}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="w">
+      <div class="brand-split">
+        <div>
+          <span class="t-label" style="display:block;margin-bottom:16px">${t("discover_brand")}</span>
+          <h2 class="t-title" style="margin-bottom:20px">ArchiBN Group</h2>
+          <p style="color:var(--stone);font-size:.9375rem;line-height:1.75;max-width:48ch;margin-bottom:28px">${t("about_p1")}</p>
+          <div class="brand-divisions">
+            <div class="brand-division brand-division-current">
+              <div class="brand-division-dot"></div>
+              <div>
+                <div class="brand-division-name">ARCHIBN STORE</div>
+                <div class="brand-division-desc" style="font-size:.8125rem;color:var(--stone)">${t("tl_store_desc")}</div>
+              </div>
+            </div>
+            <div class="brand-division" style="opacity:.5">
+              <div class="brand-division-dot" style="background:var(--stone)"></div>
+              <div>
+                <div class="brand-division-name" style="color:var(--stone)">ARCHIBN STUDIO</div>
+                <div class="brand-division-desc" style="font-size:.8125rem;color:var(--stone)">${t("tl_studio_desc")}</div>
+              </div>
+            </div>
+            <div class="brand-division" style="opacity:.35">
+              <div class="brand-division-dot" style="background:var(--stone)"></div>
+              <div>
+                <div class="brand-division-name" style="color:var(--stone)">ARCHIBN ACADEMY</div>
+                <div class="brand-division-desc" style="font-size:.8125rem;color:var(--stone)">${t("tl_academy_desc")}</div>
+              </div>
+            </div>
+            <div class="brand-division" style="opacity:.25;border-bottom:none">
+              <div class="brand-division-dot" style="background:var(--stone)"></div>
+              <div>
+                <div class="brand-division-name" style="color:var(--stone)">ARCHIBN BUILD</div>
+                <div class="brand-division-desc" style="font-size:.8125rem;color:var(--stone)">${t("tl_build_desc")}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="brand-visual">
+          <div class="brand-visual-bg"></div>
+          <div class="brand-visual-inner">
+            <svg viewBox="0 0 120 120" fill="none" stroke="#D6B56D" stroke-width="1.5" stroke-linejoin="round" width="120" style="opacity:.8">
+              <path d="M10 110V50L60 10l50 40v60z"/>
+              <path d="M10 50l50 32 50-32"/>
+              <path d="M60 82v28"/>
+              <path d="M42 110V88h36v22"/>
+              <path d="M30 70h20M70 70h20M30 90h20M70 90h20"/>
+            </svg>
+            <div class="brand-logo-large">AB</div>
+            <div class="brand-logo-sub">GROUP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>`;
+}
+
+function productCard(p) {
+  const name = p.name[lang] || p.name.fr;
+  const desc = p.desc[lang] || p.desc.fr;
+  const catN = catName(p.cat);
+  return `
+<div class="product-card" onclick="navigate('produit','${p.id}')" role="button" tabindex="0"
+     onkeydown="if(event.key==='Enter')navigate('produit','${p.id}')"
+     aria-label="${name}">
+  <div class="product-thumb">
+    <div class="product-thumb-pattern" aria-hidden="true"></div>
+    <div class="product-thumb-icon" aria-hidden="true">${p.icon}</div>
+  </div>
+  <div class="product-cat">${catN}</div>
+  <div class="product-name">${name}</div>
+  <div class="product-desc">${desc}</div>
+  <div class="product-footer">
+    <div class="product-price">${money(p.price)}</div>
+    <span class="product-status${p.st === "live" ? " live" : ""}">${p.st === "live" ? t("available") : t("in_preparation")}</span>
+  </div>
+</div>`;
+}
+
+function pageShop(catFilter) {
+  let currentCat = catFilter || "all";
+  let searchVal = "";
+  let sortMode = "default";
+
+  const getFiltered = () => {
+    let list = PRODUCTS.filter(p => {
+      const matchCat = currentCat === "all" || p.cat === currentCat;
+      const q = searchVal.toLowerCase();
+      const matchSearch = !q || (p.name.fr + p.name.en + p.desc.fr + p.desc.en).toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+    if (sortMode === "price_asc") list = [...list].sort((a,b) => a.price - b.price);
+    if (sortMode === "price_desc") list = [...list].sort((a,b) => b.price - a.price);
+    if (sortMode === "name") list = [...list].sort((a,b) => (a.name[lang]||a.name.fr).localeCompare(b.name[lang]||b.name.fr));
+    return list;
+  };
+
+  return `
+<section class="section">
+  <div class="w">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("shop_title")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:28px">${t("shop_title")}</h1>
+    <div class="shop-controls">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="search-input" id="shop-search" type="search" placeholder="${t("search_placeholder")}" aria-label="${t("search_placeholder")}">
+      </div>
+      <select class="btn btn-ghost btn-sm form-select" id="shop-sort" style="min-width:160px;cursor:pointer">
+        <option value="default">${t("sort_label")}</option>
+        <option value="name">${t("sort_name")}</option>
+        <option value="price_asc">${t("sort_price_asc")}</option>
+        <option value="price_desc">${t("sort_price_desc")}</option>
+      </select>
+    </div>
+    <div class="categories-strip" style="margin-bottom:24px" id="shop-cats">
+      <button class="cat-pill${currentCat === "all" ? " active" : ""}" data-cat="all">${t("filter_all")}</button>
+      ${CATS.map(c => `<button class="cat-pill${c.id === currentCat ? " active" : ""}" data-cat="${c.id}">${c.icon} ${c[lang === "fr" ? "fr" : "en"]}</button>`).join("")}
+    </div>
+    <div id="shop-results">
+      ${renderShopResults(getFiltered())}
+    </div>
+  </div>
+</section>`;
+
+  function renderShopResults(list) {
+    if (!list.length) return `<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">${t("no_results")}</div></div>`;
+    return `<div class="products-grid">${list.map(productCard).join("")}</div>`;
+  }
+
+  // Event wiring happens after DOM insertion via shopEvents()
+}
+
+function shopEvents() {
+  let currentCat = "all";
+  let searchVal = "";
+  let sortMode = "default";
+
+  // detect initial cat from hash
+  const hash = location.hash.slice(1);
+  const parts = hash.split("/");
+  if (parts[1] && CATS.find(c => c.id === parts[1])) currentCat = parts[1];
+
+  const render = () => {
+    let list = PRODUCTS.filter(p => {
+      const matchCat = currentCat === "all" || p.cat === currentCat;
+      const q = searchVal.toLowerCase();
+      const matchSearch = !q || (p.name.fr + p.name.en + p.desc.fr + p.desc.en).toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+    if (sortMode === "price_asc") list = [...list].sort((a,b) => a.price - b.price);
+    if (sortMode === "price_desc") list = [...list].sort((a,b) => b.price - a.price);
+    if (sortMode === "name") list = [...list].sort((a,b) => (a.name[lang]||a.name.fr).localeCompare(b.name[lang]||b.name.fr));
+    const res = document.getElementById("shop-results");
+    if (!res) return;
+    if (!list.length) {
+      res.innerHTML = `<div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-title">${t("no_results")}</div></div>`;
+    } else {
+      res.innerHTML = `<div class="products-grid">${list.map(productCard).join("")}</div>`;
+    }
+    document.querySelectorAll("#shop-cats .cat-pill").forEach(el => {
+      el.classList.toggle("active", el.dataset.cat === currentCat);
+    });
+  };
+
+  const search = document.getElementById("shop-search");
+  if (search) {
+    search.oninput = e => { searchVal = e.target.value; render(); };
+  }
+  const sortEl = document.getElementById("shop-sort");
+  if (sortEl) {
+    sortEl.onchange = e => { sortMode = e.target.value; render(); };
+  }
+  const catsEl = document.getElementById("shop-cats");
+  if (catsEl) {
+    catsEl.onclick = e => {
+      const btn = e.target.closest("[data-cat]");
+      if (btn) { currentCat = btn.dataset.cat; render(); }
+    };
+  }
+}
+
+function pageCategories() {
+  return `
+<section class="section">
+  <div class="w">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("nav_categories")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("all_categories")}</h1>
+    <div class="categories-grid">
+      ${CATS.map(c => {
+        const count = PRODUCTS.filter(p => p.cat === c.id).length;
+        return `<a class="category-card" href="#boutique/${c.id}">
+          <div class="category-icon">${c.icon}</div>
+          <div class="category-name">${c[lang === "fr" ? "fr" : "en"]}</div>
+          <div class="category-count">${count} ${lang === "fr" ? "produit" + (count !== 1 ? "s" : "") : "product" + (count !== 1 ? "s" : "")}</div>
+        </a>`;
+      }).join("")}
+    </div>
+  </div>
+</section>`;
+}
+
+function pageProduct(id) {
+  const p = getProduct(Number(id));
+  if (!p) return page404();
+  const name = p.name[lang] || p.name.fr;
+  const desc = p.desc[lang] || p.desc.fr;
+  const contents = p.contents[lang] || p.contents.fr;
+  const catN = catName(p.cat);
+  const isLive = p.st === "live";
+  const waNotify = waLink(lang === "fr"
+    ? `Bonjour ARCHIBN STORE, prévenez-moi quand « ${p.name.fr} » sera disponible.`
+    : `Hello ARCHIBN STORE, please tell me when "${p.name.en}" is available.`);
+  const waQuestion = waLink(lang === "fr"
+    ? `Bonjour, j'ai une question sur « ${p.name.fr} ».`
+    : `Hello, I have a question about "${p.name.en}".`);
+
+  return `
+<section class="section">
+  <div class="w">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="#boutique">${t("shop_title")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${name}</span>
+    </div>
+    <div class="product-detail-layout">
+      <div class="product-detail-visual">
+        <div class="product-detail-visual-pattern" aria-hidden="true"></div>
+        <div class="product-detail-icon" aria-hidden="true">${p.icon}</div>
+      </div>
+      <div>
+        <div class="product-cat">${catN}</div>
+        <h1 class="t-heading" style="margin-top:8px;margin-bottom:0">${name}</h1>
+        <div class="product-price-large">${money(p.price)}</div>
+        <p style="color:var(--stone);font-size:.9375rem;line-height:1.75;max-width:52ch;margin-bottom:16px">${desc}</p>
+
+        ${!isLive ? `
+        <div class="banner-coming" style="margin-bottom:20px">
+          <div class="banner-icon">🔧</div>
+          <div class="banner-text">${t("product_unavailable")}</div>
+        </div>` : ""}
+
+        <div class="product-meta-table">
+          <div class="meta-row"><div class="meta-label">${t("formats_label")}</div><div class="meta-value">${p.formats}</div></div>
+          <div class="meta-row"><div class="meta-label">${t("contents_label")}</div><div class="meta-value">${contents}</div></div>
+          <div class="meta-row"><div class="meta-label">${t("delivery_label")}</div><div class="meta-value">WhatsApp</div></div>
+          <div class="meta-row"><div class="meta-label">${t("license_label")}</div><div class="meta-value">${lang === "fr" ? "Usage personnel et professionnel" : "Personal and professional use"}</div></div>
+        </div>
+
+        <div class="product-actions">
+          ${isLive
+            ? `<button class="btn btn-primary" onclick="addToCart(${p.id})">${t("add_to_cart")}</button>`
+            : `<a class="btn btn-outline" href="${waNotify}" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/></svg>
+                ${t("notify_wa")}
+              </a>`
+          }
+          <a class="btn btn-ghost" href="${waQuestion}" target="_blank" rel="noopener">${t("ask_question")}</a>
+        </div>
+
+        <div class="license-box">
+          <div class="license-box-title">${t("license_title")}</div>
+          <ul>
+            <li>${t("license_personal")}</li>
+            <li>${t("license_no_resell")}</li>
+            <li>${t("license_no_share")}</li>
+            <li>${t("license_support")}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function pageCart() {
+  if (!cart.length) return `
+<section class="section">
+  <div class="w-narrow">
+    <h1 class="t-title" style="margin-bottom:36px">${t("cart_title")}</h1>
+    <div class="empty-state">
+      <div class="empty-state-icon">🛒</div>
+      <div class="empty-state-title">${t("cart_empty")}</div>
+      <p class="empty-state-text">${t("cart_empty_sub")}</p>
+      <a class="btn btn-primary" href="#boutique">${t("cart_browse")}</a>
+    </div>
+  </div>
+</section>`;
+
+  return `
+<section class="section">
+  <div class="w">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("cart_title")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("cart_title")}</h1>
+    <div class="cart-layout">
+      <div class="cart-items">
+        ${cart.map(id => {
+          const p = getProduct(id);
+          if (!p) return "";
+          return `
+<div class="cart-item">
+  <div class="cart-item-thumb">${p.icon}</div>
+  <div class="cart-item-info">
+    <div class="cart-item-name">${p.name[lang] || p.name.fr}</div>
+    <div class="cart-item-cat">${catName(p.cat)}</div>
+  </div>
+  <div class="cart-item-price">${money(p.price)}</div>
+  <button class="cart-remove" onclick="removeFromCart(${id})">${t("remove")}</button>
+</div>`;
+        }).join("")}
+      </div>
+      <div class="order-summary">
+        <div class="order-summary-title">${t("order_summary")}</div>
+        <div class="summary-line"><span>${t("subtotal")}</span><span>${money(cartTotal())}</span></div>
+        <div class="summary-line"><span>${t("delivery")}</span><span>${t("digital_free")}</span></div>
+        <div class="summary-total">
+          <span class="summary-total-label">${t("total")}</span>
+          <span class="summary-total-price">${money(cartTotal())}</span>
+        </div>
+        <a class="btn btn-primary" href="#paiement" style="width:100%;justify-content:center">${t("proceed_payment")}</a>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function pagePayment() {
+  if (!cart.length) return pageCart();
+  const ops = Object.keys(CFG.momo);
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <a href="#panier">${t("cart_title")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("payment_title")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:8px">${t("payment_title")}</h1>
+    <p style="color:var(--stone);margin-bottom:28px">${t("payment_intro")} : <strong style="color:var(--gold);font-family:var(--ff-display);font-size:1.5rem">${money(cartTotal())}</strong></p>
+    <div class="banner-coming" style="margin-bottom:28px">
+      <div class="banner-icon">ℹ️</div>
+      <div class="banner-text">${t("payment_note")}</div>
+    </div>
+    <div class="payment-steps">
+      <div class="payment-step"><div class="step-num">1</div><div class="step-content"><h4>${t("step1_title")}</h4><p>${t("step1_text")}</p></div></div>
+      <div class="payment-step"><div class="step-num">2</div><div class="step-content"><h4>${t("step2_title")}</h4><p>${t("step2_text")}</p></div></div>
+      <div class="payment-step"><div class="step-num">3</div><div class="step-content"><h4>${t("step3_title")}</h4><p>${t("step3_text")}</p></div></div>
+      <div class="payment-step"><div class="step-num">4</div><div class="step-content"><h4>${t("step4_title")}</h4><p>${t("step4_text")}</p></div></div>
+    </div>
+    <div class="form-grid" style="margin-top:28px">
+      <div class="form-field">
+        <label class="form-label" for="pay-name">${t("your_name")}</label>
+        <input class="form-input" id="pay-name" type="text" autocomplete="name" placeholder="${t("your_name")}">
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="pay-op">${t("operator")}</label>
+        <select class="form-input form-select" id="pay-op">
+          ${ops.map(o => `<option value="${o}">${o}${CFG.momo[o] ? " — " + CFG.momo[o] : ""}</option>`).join("")}
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="pay-ref">${t("transaction_ref")}</label>
+        <input class="form-input" id="pay-ref" type="text" placeholder="${t("transaction_ref")}">
+      </div>
+      <button class="btn btn-primary" onclick="submitOrder()" style="margin-top:4px">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/></svg>
+        ${t("send_order_wa")}
+      </button>
+    </div>
+  </div>
+</section>`;
+}
+
+function submitOrder() {
+  const name = (document.getElementById("pay-name") || {}).value?.trim() || "";
+  if (!name) { showToast(t("name_required")); return; }
+  const op = (document.getElementById("pay-op") || {}).value || "";
+  const ref = (document.getElementById("pay-ref") || {}).value?.trim() || "-";
+  const lines = cart.map(id => {
+    const p = getProduct(id);
+    return p ? `- ${p.name[lang] || p.name.fr} (${money(p.price)})` : "";
+  }).filter(Boolean).join("\n");
+  const total = money(cartTotal());
+  const msg = lang === "fr"
+    ? `Bonjour ARCHIBN STORE, je souhaite commander :\n${lines}\nTotal : ${total}\nNom : ${name}\nPaiement : ${op}\nRéférence : ${ref}`
+    : `Hello ARCHIBN STORE, I would like to order:\n${lines}\nTotal: ${total}\nName: ${name}\nPayment: ${op}\nReference: ${ref}`;
+  window.open(waLink(msg), "_blank");
+}
+
+function pageAbout() {
+  return `
+<section class="section">
+  <div class="w">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("nav_about")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:28px">${t("about_title")}</h1>
+    <p class="about-lead">${t("about_lead")}</p>
+    <div class="about-body">
+      <p>${t("about_p1")}</p>
+      <p>${t("about_p2")}</p>
+      <p>${t("about_p3")}</p>
+    </div>
+    <div style="margin-top:56px">
+      <h2 class="t-heading" style="margin-bottom:32px">${t("vision_title")}</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-label">${t("tl_store_label")}</div>
+          <div class="timeline-title">${t("tl_store_title")}</div>
+          <div class="timeline-desc">${t("tl_store_desc")}</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">${t("tl_studio_label")}</div>
+          <div class="timeline-title">${t("tl_studio_title")}</div>
+          <div class="timeline-desc">${t("tl_studio_desc")}</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">${t("tl_academy_label")}</div>
+          <div class="timeline-title">${t("tl_academy_title")}</div>
+          <div class="timeline-desc">${t("tl_academy_desc")}</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-label">${t("tl_build_label")}</div>
+          <div class="timeline-title">${t("tl_build_title")}</div>
+          <div class="timeline-desc">${t("tl_build_desc")}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function pageContact() {
+  return `
+<section class="section">
+  <div class="w">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("contact_title")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("contact_title")}</h1>
+    <div class="contact-layout">
+      <div>
+        <p style="color:var(--stone);font-size:.9375rem;line-height:1.75;max-width:48ch;margin-bottom:36px">${t("contact_intro")}</p>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">${t("contact_wa_label")}</div>
+            <a class="contact-info-value" href="${waLink()}" target="_blank" rel="noopener" style="color:var(--gold)">${CFG.waDisplay}</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">📍</div>
+          <div>
+            <div class="contact-info-label">${t("contact_location_label")}</div>
+            <div class="contact-info-value">${t("contact_location_value")}</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🕐</div>
+          <div>
+            <div class="contact-info-label">${t("contact_hours_label")}</div>
+            <div class="contact-info-value">${t("contact_hours_value")}</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="t-heading" style="margin-bottom:20px;font-size:1.25rem">${t("contact_form_title")}</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="form-label" for="c-name">${t("your_name")}</label>
+            <input class="form-input" id="c-name" type="text" autocomplete="name" placeholder="${t("your_name")}">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="c-msg">${t("your_message")}</label>
+            <textarea class="form-input" id="c-msg" rows="5" placeholder="${t("your_message")}"></textarea>
+          </div>
+          <button class="btn btn-primary" onclick="sendContactWa()" style="align-self:flex-start">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.1 13.9c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.2-.7-2.7-1.1-4.5-4-4.6-4.1-.1-.2-1-1.4-1-2.7s.7-2 1-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.2.1.4.2.5.3 0 .2 0 .8-.3 1.3z"/></svg>
+            ${t("send_whatsapp")}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`;
+}
+
+function sendContactWa() {
+  const msg = (document.getElementById("c-msg") || {}).value?.trim() || "";
+  if (!msg) { showToast(t("write_message")); return; }
+  const name = (document.getElementById("c-name") || {}).value?.trim() || "";
+  const full = msg + (name ? (lang === "fr" ? `\n— ${name}` : `\n— ${name}`) : "");
+  window.open(waLink(full), "_blank");
+}
+
+function pageFaq() {
+  const faqs = [
+    [t("faq_q1"), t("faq_a1")],
+    [t("faq_q2"), t("faq_a2")],
+    [t("faq_q3"), t("faq_a3")],
+    [t("faq_q4"), t("faq_a4")],
+    [t("faq_q5"), t("faq_a5")],
+    [t("faq_q6"), t("faq_a6")],
+    [t("faq_q7"), t("faq_a7")],
+  ];
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="breadcrumb">
+      <a href="#accueil">${t("nav_home")}</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>${t("faq_title")}</span>
+    </div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("faq_title")}</h1>
+    <div class="faq-list">
+      ${faqs.map((item, i) => `
+<div class="faq-item" id="faq-${i}">
+  <button class="faq-question" onclick="toggleFaq(${i})" aria-expanded="false">
+    ${item[0]}
+    <svg class="faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="faq-answer">${item[1]}</div>
+</div>`).join("")}
+    </div>
+  </div>
+</section>`;
+}
+
+function toggleFaq(i) {
+  const item = document.getElementById("faq-" + i);
+  if (!item) return;
+  const isOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item.open").forEach(el => {
+    el.classList.remove("open");
+    el.querySelector(".faq-question")?.setAttribute("aria-expanded", "false");
+  });
+  if (!isOpen) {
+    item.classList.add("open");
+    item.querySelector(".faq-question")?.setAttribute("aria-expanded", "true");
+  }
+}
+
+function pageCGV() {
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="breadcrumb"><a href="#accueil">${t("nav_home")}</a><span class="breadcrumb-sep">›</span><span>${t("cgv_title")}</span></div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("cgv_title")}</h1>
+    <div class="text-page">
+      <div class="draft-notice"><strong>${t("draft_notice")}</strong></div>
+      <h2>1. ${lang === "fr" ? "Objet" : "Scope"}</h2>
+      <p>${lang === "fr" ? "Les présentes conditions régissent les ventes de ressources numériques par ARCHIBN STORE, basée à Kinshasa, RDC." : "These terms govern the sale of digital resources by ARCHIBN STORE, based in Kinshasa, DRC."}</p>
+      <h2>2. ${lang === "fr" ? "Produits" : "Products"}</h2>
+      <p>${lang === "fr" ? "Les produits sont des fichiers numériques (DWG, DXF, PDF) livrés après vérification manuelle du paiement. Aucun produit physique n'est expédié." : "Products are digital files (DWG, DXF, PDF) delivered after manual payment verification. No physical product is shipped."}</p>
+      <h2>3. ${lang === "fr" ? "Prix et paiement" : "Pricing and payment"}</h2>
+      <p>${lang === "fr" ? "Les prix sont indiqués en dollars américains (USD). Le paiement s'effectue par mobile money (Orange Money, Airtel Money, M-Pesa) ou par carte bancaire lorsque ce service sera disponible." : "Prices are in US dollars (USD). Payment is made by mobile money (Orange Money, Airtel Money, M-Pesa) or by bank card when that service becomes available."}</p>
+      <h2>4. ${lang === "fr" ? "Livraison" : "Delivery"}</h2>
+      <p>${lang === "fr" ? "Les fichiers sont transmis via WhatsApp après confirmation du paiement, généralement sous quelques heures." : "Files are sent via WhatsApp after payment confirmation, usually within a few hours."}</p>
+      <h2>5. ${lang === "fr" ? "Licence d'utilisation" : "Licence of use"}</h2>
+      <p>${lang === "fr" ? "L'achat confère un droit d'utilisation personnel et professionnel. La revente, la redistribution ou la mise à disposition de tiers est formellement interdite." : "A purchase grants a personal and professional licence of use. Resale, redistribution or making available to third parties is strictly prohibited."}</p>
+      <h2>6. ${lang === "fr" ? "Remboursements" : "Refunds"}</h2>
+      <p>${lang === "fr" ? "Les fichiers numériques livrés ne sont pas remboursables sauf en cas de défaut avéré signalé dans les 7 jours suivant la livraison." : "Delivered digital files are not refundable except in the case of a proven defect reported within 7 days of delivery."}</p>
+      <h2>7. ${lang === "fr" ? "Droit applicable" : "Applicable law"}</h2>
+      <p>${lang === "fr" ? "Ces conditions sont soumises au droit de la République démocratique du Congo." : "These terms are governed by the law of the Democratic Republic of the Congo."}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+function pagePrivacy() {
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="breadcrumb"><a href="#accueil">${t("nav_home")}</a><span class="breadcrumb-sep">›</span><span>${t("privacy_title")}</span></div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("privacy_title")}</h1>
+    <div class="text-page">
+      <div class="draft-notice"><strong>${t("draft_notice")}</strong></div>
+      <h2>${lang === "fr" ? "Données collectées" : "Data collected"}</h2>
+      <p>${lang === "fr" ? "Ce site ne collecte aucune donnée personnelle sur un serveur. Le panier et la préférence de langue sont enregistrés uniquement sur votre appareil (localStorage)." : "This site collects no personal data on a server. Your cart and language preference are stored only on your device (localStorage)."}</p>
+      <h2>${lang === "fr" ? "WhatsApp" : "WhatsApp"}</h2>
+      <p>${lang === "fr" ? "Les informations envoyées via WhatsApp (nom, commande, référence de transaction) sont utilisées uniquement pour le traitement de votre commande. Elles ne sont pas partagées avec des tiers." : "Information sent via WhatsApp (name, order, transaction reference) is used only to process your order. It is not shared with third parties."}</p>
+      <h2>${lang === "fr" ? "Cookies" : "Cookies"}</h2>
+      <p>${lang === "fr" ? "Ce site n'utilise pas de cookies de traçage ou de publicité. Seul le stockage local du navigateur est utilisé pour des fonctions essentielles." : "This site uses no tracking or advertising cookies. Only browser local storage is used for essential functions."}</p>
+      <h2>${lang === "fr" ? "Contact" : "Contact"}</h2>
+      <p>${lang === "fr" ? "Pour toute question concernant vos données, contactez-nous via WhatsApp." : "For any question about your data, contact us via WhatsApp."}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+function pageRefund() {
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="breadcrumb"><a href="#accueil">${t("nav_home")}</a><span class="breadcrumb-sep">›</span><span>${t("refund_title")}</span></div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("refund_title")}</h1>
+    <div class="text-page">
+      <div class="draft-notice"><strong>${t("draft_notice")}</strong></div>
+      <h2>${lang === "fr" ? "Politique générale" : "General policy"}</h2>
+      <p>${lang === "fr" ? "En raison de la nature numérique des produits, les remboursements ne sont pas accordés après livraison des fichiers, sauf dans les cas explicitement prévus ci-dessous." : "Due to the digital nature of the products, refunds are not granted after file delivery, except in the cases explicitly set out below."}</p>
+      <h2>${lang === "fr" ? "Remboursement accordé" : "Refund granted"}</h2>
+      <ul>
+        <li>${lang === "fr" ? "Fichier défectueux (ne s'ouvre pas, corrompu) signalé dans les 7 jours suivant la livraison." : "Defective file (will not open, corrupted) reported within 7 days of delivery."}</li>
+        <li>${lang === "fr" ? "Produit livré différent du produit commandé." : "Product delivered different from the product ordered."}</li>
+      </ul>
+      <h2>${lang === "fr" ? "Procédure" : "Procedure"}</h2>
+      <p>${lang === "fr" ? "Contactez-nous sur WhatsApp avec une capture d'écran du problème et la référence de votre transaction. Nous traitons votre demande dans les 48 heures ouvrées." : "Contact us on WhatsApp with a screenshot of the issue and your transaction reference. We handle your request within 48 working hours."}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+function pageLicenses() {
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="breadcrumb"><a href="#accueil">${t("nav_home")}</a><span class="breadcrumb-sep">›</span><span>${t("license_page_title")}</span></div>
+    <h1 class="t-title" style="margin-bottom:36px">${t("license_page_title")}</h1>
+    <div class="text-page">
+      <h2>${lang === "fr" ? "Licence standard — Usage personnel et professionnel" : "Standard licence — Personal and professional use"}</h2>
+      <p>${lang === "fr" ? "Chaque produit vendu par ARCHIBN STORE est fourni sous licence d'utilisation standard, accordée à l'acheteur uniquement." : "Every product sold by ARCHIBN STORE is provided under a standard licence of use, granted to the purchaser only."}</p>
+      <h2>${lang === "fr" ? "Ce que vous pouvez faire" : "What you may do"}</h2>
+      <ul>
+        <li>${lang === "fr" ? "Utiliser les fichiers pour des projets personnels et professionnels." : "Use the files for personal and professional projects."}</li>
+        <li>${lang === "fr" ? "Modifier les fichiers pour l'adapter à vos projets spécifiques." : "Modify the files to adapt them to your specific projects."}</li>
+        <li>${lang === "fr" ? "Utiliser les plans comme base pour vos propres dessins techniques." : "Use the plans as a basis for your own technical drawings."}</li>
+      </ul>
+      <h2>${lang === "fr" ? "Ce que vous ne pouvez pas faire" : "What you may not do"}</h2>
+      <ul>
+        <li>${lang === "fr" ? "Revendre ou redistribuer les fichiers, modifiés ou non." : "Resell or redistribute the files, modified or not."}</li>
+        <li>${lang === "fr" ? "Partager les fichiers avec des tiers non autorisés." : "Share the files with unauthorised third parties."}</li>
+        <li>${lang === "fr" ? "Publier les fichiers en ligne, que ce soit gratuitement ou contre paiement." : "Publish the files online, whether for free or for payment."}</li>
+        <li>${lang === "fr" ? "Prétendre être l'auteur ou le créateur des fichiers originaux." : "Claim to be the author or creator of the original files."}</li>
+      </ul>
+      <h2>${lang === "fr" ? "Support inclus" : "Support included"}</h2>
+      <p>${lang === "fr" ? "Un support technique de base est inclus via WhatsApp pour toute question liée à l'utilisation du fichier acheté." : "Basic technical support is included via WhatsApp for any question related to the use of the purchased file."}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+function page404() {
+  return `
+<section class="section">
+  <div class="w-narrow">
+    <div class="empty-state">
+      <div class="empty-state-icon">🗺</div>
+      <div class="empty-state-title">${t("not_found_title")}</div>
+      <p class="empty-state-text">${t("not_found_text")}</p>
+      <a class="btn btn-primary" href="#accueil">${t("back_home")}</a>
+    </div>
+  </div>
+</section>`;
+}
+
+/* ══════════════════════════════════════════
+   ROUTER
+══════════════════════════════════════════ */
+function renderAll() {
+  const raw = location.hash.slice(1) || "accueil";
+  const [page, arg] = raw.split("/");
+
+  const pageMap = {
+    accueil:        () => pageHome(),
+    boutique:       () => pageShop(arg),
+    categories:     () => pageCategories(),
+    produit:        () => pageProduct(arg),
+    panier:         () => pageCart(),
+    paiement:       () => pagePayment(),
+    apropos:        () => pageAbout(),
+    contact:        () => pageContact(),
+    faq:            () => pageFaq(),
+    cgv:            () => pageCGV(),
+    confidentialite:() => pagePrivacy(),
+    remboursement:  () => pageRefund(),
+    licences:       () => pageLicenses(),
+  };
+
+  const render = pageMap[page] || page404;
+  const app = document.getElementById("app");
+  if (app) {
+    app.innerHTML = render();
+  }
+
+  renderNav(page);
+  renderFooter();
+
+  // Post-render hooks
+  if (page === "boutique") shopEvents();
+
+  window.scrollTo({ top: 0, behavior: "instant" });
+
+  // SEO: update title
+  const titles = {
+    accueil: "ARCHIBN STORE – Design. Build. Innovate.",
+    boutique: `${t("shop_title")} – ARCHIBN STORE`,
+    categories: `${t("nav_categories")} – ARCHIBN STORE`,
+    apropos: `${t("nav_about")} – ARCHIBN STORE`,
+    contact: `Contact – ARCHIBN STORE`,
+    faq: `FAQ – ARCHIBN STORE`,
+    cgv: `${t("cgv_title")} – ARCHIBN STORE`,
+    confidentialite: `${t("privacy_title")} – ARCHIBN STORE`,
+    remboursement: `${t("refund_title")} – ARCHIBN STORE`,
+    licences: `${t("license_page_title")} – ARCHIBN STORE`,
+  };
+  if (page === "produit" && arg) {
+    const p = getProduct(Number(arg));
+    document.title = p ? `${p.name[lang] || p.name.fr} – ARCHIBN STORE` : titles.boutique;
+  } else {
+    document.title = titles[page] || "ARCHIBN STORE";
+  }
+}
+
+/* ══════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════ */
+document.getElementById("btn-lang").onclick = () => setLang(lang === "fr" ? "en" : "fr");
+
+const hamburger = document.getElementById("hamburger");
+const mainNav = document.getElementById("main-nav");
+hamburger.onclick = () => {
+  const open = mainNav.classList.toggle("open");
+  hamburger.classList.toggle("open", open);
+  hamburger.setAttribute("aria-expanded", String(open));
+};
+
+// Close mobile nav on nav link click
+document.addEventListener("click", e => {
+  if (e.target.closest("#main-nav a")) {
+    mainNav.classList.remove("open");
+    hamburger.classList.remove("open");
+    hamburger.setAttribute("aria-expanded", "false");
+  }
+});
+
+window.addEventListener("hashchange", renderAll);
+renderAll();
+</script>
+</body>
+</html>
